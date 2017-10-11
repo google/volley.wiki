@@ -1,4 +1,4 @@
-# Volley 1.0.1-rc1
+# Volley 1.1.0-rc1
 
 * Apache HTTP is now an optional dependency ([#2](https://github.com/google/volley/issues/2)). See [Migrating from Apache HTTP](https://github.com/google/volley/wiki/Migrating-from-Apache-HTTP) for details on how to avoid using it.
 * Fix OutOfMemoryErrors and NegativeArraySizeExceptions in DiskBasedCache ([#12](https://github.com/google/volley/issues/2)).
