@@ -7,6 +7,7 @@
 * Fix potential NullPointerException in ImageRequest/JsonRequest/StringRequest ([#64](https://github.com/google/volley/pull/64)).
 * Fix soft TTL for duplicate in-flight requests ([#73](https://github.com/google/volley/pull/73)).
 * Fix case-sensitive header reads from cache ([#76](https://github.com/google/volley/issues/76)).
+* Fix memory leak of last finished request in CacheDispatcher/NetworkDispatcher (#114).
 
 # Volley 1.0.0
 
