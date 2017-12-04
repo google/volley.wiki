@@ -1,3 +1,7 @@
+# Volley 1.1.1 (upcoming)
+
+* Fix incorrect tag in MarkerLog when Request#finish is called from a background thread ([#115](https://github.com/google/volley/issues/115)).
+
 # Volley 1.1.0
 
 * Apache HTTP is now an optional dependency ([#2](https://github.com/google/volley/issues/2)). See [Migrating from Apache HTTP](https://github.com/google/volley/wiki/Migrating-from-Apache-HTTP) for details on how to avoid using it.
