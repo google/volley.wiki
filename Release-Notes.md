@@ -6,7 +6,7 @@
 * Prevent spurious wakeups from prematurely finishing a RequestFuture ([#162](https://github.com/google/volley/pull/162)).
 * Fix StrictMode errors when using HurlStack ([#138](https://github.com/google/volley/issues/138)).
 * Improve error messaging and fail more loudly when making unsafe concurrent calls to ImageLoader ([#132](https://github.com/google/volley/issues/132)).
-* Add @Nullable annotations to nullable parameters ([#185](https://github.com/google/volley/pull/185)).
+* Add `@Nullable` annotations to nullable parameters ([#185](https://github.com/google/volley/pull/185)).
 * Prevent cache collisions between requests using the same URI but different methods ([#154](https://github.com/google/volley/issues/154)).
 * Prevent duplicated/conflicting HTTP headers when using HurlStack ([#193](https://github.com/google/volley/pull/193)).
 * Flesh out RetryPolicy's documentation ([#80](https://github.com/google/volley/issues/80)).
