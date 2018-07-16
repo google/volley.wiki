@@ -1,4 +1,4 @@
-# Volley 1.1.1 (upcoming)
+# Volley 1.1.1
 
 * Fix incorrect tag in MarkerLog when Request#finish is called from a background thread ([#115](https://github.com/google/volley/issues/115)).
 * Additional fixes for IllegalArgumentExceptions and OutOfMemoryErrors in DiskBasedCache#readHeaderList  ([#127](https://github.com/google/volley/issues/127)).
