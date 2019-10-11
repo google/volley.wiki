@@ -19,3 +19,15 @@ The app-facing API for making requests is asynchronous. You add requests to the 
 Some of Volley's internals are synchronous when it comes to dispatching the requests, but for most applications this would not be a major concern. If you are dispatching many parallel requests or are severely memory constrained, then Volley's design may not be ideal because the number of cache and network threads is fixed, and the threads remain idle as long as the RequestQueue is started. Fixing this is [on the roadmap](https://github.com/google/volley/issues/181), but from the app's perspective this shouldn't result in any changes to the API surface unless you're making custom HTTP stacks or cache implementations.
 
 In the meantime, you may consider using [Cronet](https://developer.android.com/guide/topics/connectivity/cronet), which offers a fully asynchronous HTTP stack, if this is critical to your use cases.
+
+# How can I use prerelease versions of Volley?
+
+Snapshot builds are automatically generated for every commit to Volley's master branch and published to [JFrog's snapshot repository](https://oss.jfrog.org/artifactory/oss-snapshot-local/com/android/volley/volley/). You can add this repository to your build.gradle configuration with:
+
+```
+repositories {
+    maven { url 'https://oss.jfrog.org/artifactory/oss-snapshot-local/' }
+}
+```
+
+and then change your dependency to com.android.volley:volley:VERSION, where VERSION is the most recent version available in the snapshot repository.
