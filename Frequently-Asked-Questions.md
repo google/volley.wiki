@@ -31,3 +31,11 @@ repositories {
 ```
 
 and then change your dependency to com.android.volley:volley:VERSION, where VERSION is the most recent version available in the snapshot repository.
+
+# I'm getting this error: `BasicNetwork.performRequest: Unexpected response code`
+
+This means your request is reaching the server, but the server is returning an HTTP error code. If you control the server, take a look at the server logs and inspect the request from there to understand what the client is doing incorrectly, if anything.
+
+Volley itself is a thin layer over an underlying HTTP stack, such as HttpUrlConnection or Apache HTTP. If your request works from one client, but not Volley, the key is to determine why those requests are different.
+
+Try just using HttpUrlConnection directly to make your request. If it doesn't work there either, then the issue is not with Volley, but with how you're assembling the request. If it does work with HttpUrlConnection, then look into [HurlStack](https://github.com/google/volley/blob/master/src/main/java/com/android/volley/toolbox/HurlStack.java#L73) to see if it is doing anything differently on top of HttpUrlConnection.
