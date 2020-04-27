@@ -32,10 +32,18 @@ repositories {
 
 and then change your dependency to com.android.volley:volley:VERSION, where VERSION is the most recent version available in the snapshot repository.
 
-# I'm getting this error: `BasicNetwork.performRequest: Unexpected response code`
+# I'm getting this error: "BasicNetwork.performRequest: Unexpected response code"
 
 This means your request is reaching the server, but the server is returning an HTTP error code. If you control the server, take a look at the server logs and inspect the request from there to understand what the client is doing incorrectly, if anything.
 
 Volley itself is a thin layer over an underlying HTTP stack, such as HttpUrlConnection or Apache HTTP. If your request works from one client, but not Volley, the key is to determine why those requests are different.
 
 Try just using HttpUrlConnection directly to make your request. If it doesn't work there either, then the issue is not with Volley, but with how you're assembling the request. If it does work with HttpUrlConnection, then look into [HurlStack](https://github.com/google/volley/blob/master/src/main/java/com/android/volley/toolbox/HurlStack.java#L73) to see if it is doing anything differently on top of HttpUrlConnection.
+
+# I'm getting SSLProtocolException ("Failure in SSL library, usually a protocol error") on older Android versions
+
+Many servers have disabled older, insecure SSL protocols in favor of newer ones. However, these newer protocols may not be supported or enabled by default on older platform versions, which can causes requests to fail.
+
+If you already depend on Google Play Services or don't mind taking on that dependency, use [ProviderInstaller](https://developer.android.com/training/articles/security-gms-provider.html) to install a new SSL provider. This provider will have TLSv1.2 enabled by default and is generally preferable to any legacy platform provider as it will always have the latest updates.
+
+Otherwise, HurlStack has a constructor which takes a custom SSLSocketFactory; you may provide one on API 16-19 devices which adds TLS v1.1 and v1.2 to the enabled protocols for any socket it creates. However, these implementations may have a bug or limitation as they are not enabled by default, so this approach may be riskier than using Google Play Services. You can look at [PR #137](https://github.com/google/volley/pull/137) for an example of how to do this; although this will not be merged into Volley at this time, it should be straightforward enough to copy the classes here and/or adapt them to your needs.
