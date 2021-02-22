@@ -1,3 +1,23 @@
+# Volley 1.2.0-rc0
+
+* Ensure ImageListener#onResponse is always invoked ([#209](https://github.com/google/volley/issues/209))
+* Stricter, more consistent enforcement of disk size limit in DiskBasedCache ([#57](https://github.com/google/volley/issues/57))
+* Reduce cache churn from large entries
+* Allow specification of default image / error image bitmaps or drawables in NetworkImageView ([#227](https://github.com/google/volley/pull/227), [#243](https://github.com/google/volley/pull/243), [#267](https://github.com/google/volley/issues/267))
+* Add RequestEventListener interface to monitor requests as they are executed ([#238](https://github.com/google/volley/issues/238))
+* Fix StrictMode violation for disk I/O in Volley#newRequestQueue ([#274](https://github.com/google/volley/pull/274))
+* Less verbose error logging for commonly-used invalid Expires headers ([#282](https://github.com/google/volley/issues/282))
+* Ensure If-Modified-Since header is formatted correctly on all devices ([#287](https://github.com/google/volley/issues/287))
+* Reinitialize DiskBasedCache if directory is deleted ([#297](https://github.com/google/volley/pull/297))
+* Send request to network if parsing the cache entry fails ([#321](https://github.com/google/volley/pull/321))
+* Add Nullable annotations ([#325](https://github.com/google/volley/pull/325), [#333](https://github.com/google/volley/pull/333))
+* Allow creation of custom input/output streams in HurlStack ([#328](https://github.com/google/volley/pull/328))
+* Tolerate null header maps in HttpHeaderParser ([#334](https://github.com/google/volley/pull/334))
+* Add opt-in retries of NoConnectionErrors ([#332](https://github.com/google/volley/issues/332))
+* Include license in generated POM file ([#377](https://github.com/google/volley/issues/377))
+* Use a consistent timebase when evaluating soft/hard TTLs ([#391](https://github.com/google/volley/issues/391))
+* Experimental AsyncRequestQueue interface and Cronet-based implementation ([details](https://github.com/google/volley/wiki/Asynchronous-Volley))
+
 # Volley 1.1.1
 
 * Fix incorrect tag in MarkerLog when Request#finish is called from a background thread ([#115](https://github.com/google/volley/issues/115)).
