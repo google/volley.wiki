@@ -1,4 +1,4 @@
-# Volley 1.2.0-rc0
+# Volley 1.2.0
 
 * Ensure ImageListener#onResponse is always invoked ([#209](https://github.com/google/volley/issues/209))
 * Stricter, more consistent enforcement of disk size limit in DiskBasedCache ([#57](https://github.com/google/volley/issues/57))
