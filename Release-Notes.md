@@ -1,3 +1,8 @@
+# Volley 1.2.1-rc1
+
+* Separate CronetHttpStack into its own library, com.android.volley:volley-cronet ([#412](https://github.com/google/volley/issues/412))
+* Added NonNull annotations to Volley#newRequestQueue ([#413](https://github.com/google/volley/pull/413))
+
 # Volley 1.2.0
 
 * Ensure ImageListener#onResponse is always invoked ([#209](https://github.com/google/volley/issues/209))
