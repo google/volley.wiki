@@ -1,4 +1,4 @@
-# Volley 1.2.1-rc1
+# Volley 1.2.1
 
 * Separate CronetHttpStack into its own library, com.android.volley:volley-cronet ([#412](https://github.com/google/volley/issues/412))
 * Added NonNull annotations to Volley#newRequestQueue ([#413](https://github.com/google/volley/pull/413))
