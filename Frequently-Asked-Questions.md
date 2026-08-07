@@ -22,11 +22,16 @@ In the meantime, you may consider using [Cronet](https://developer.android.com/g
 
 # How can I use prerelease versions of Volley?
 
-Snapshot builds are automatically generated for every commit to Volley's master branch and published to [Sonatype OSSRH's snapshot repository](https://oss.sonatype.org/content/repositories/snapshots/com/android/volley/volley/). You can add this repository to your build.gradle configuration with:
+Snapshot builds are automatically generated for every commit to Volley's master branch and published to [Sonatype Central's snapshot repository](https://central.sonatype.com/repository/maven-snapshots/). You can add this repository to your build.gradle.kts configuration with:
 
 ```
 repositories {
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+  maven {
+    url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+    mavenContent {
+      snapshotsOnly()
+    }
+  }
 }
 ```
 
